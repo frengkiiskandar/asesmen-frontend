@@ -17,13 +17,13 @@ const menu = [
       { label: "Dashboard", to: "/admin/dashboard", icon: ChartColumn },
       { label: "Data Spektrum", to: "/admin/spektrum", icon: Layers },
       { label: "Data Indikator", to: "/admin/gejala", icon: ListChecks },
-      { label: "Data Mahasiswa", to: "/admin/mahasiswa", icon: UsersRound },
-      { label: "Hasil Asesmen", to: "/admin/hasilasesmen", icon: ScrollText },
       {
         label: "Nilai CF Pakar",
         to: "/admin/aturan-cf",
         icon: SlidersHorizontal,
       },
+      { label: "Data Mahasiswa", to: "/admin/mahasiswa", icon: UsersRound },
+      { label: "Hasil Asesmen", to: "/admin/hasilasesmen", icon: ScrollText },
     ],
   },
 ];

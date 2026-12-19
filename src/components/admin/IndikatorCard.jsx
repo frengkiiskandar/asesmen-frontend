@@ -1,45 +1,25 @@
 import { useState } from "react";
 import { ChevronDown, ListChecks, SquarePen, Trash } from "lucide-react";
-import spektrumStyle from "@/lib/spektrumStyle.json";
+// import spektrumStyle from "@/lib/spektrumStyle.json";
 import FormTambahIndikator from "./FormTambahIndikator";
 import DeleteIndikator from "./modal/DeleteIndikator";
 import EditIndikatorModal from "./modal/EditIndikatorModal";
 
 const IndikatorCard = ({ data, refresh }) => {
-  const [tambahDataIndikator, setTambahDataIndikator] = useState(false);
+  // const [tambahDataIndikator, setTambahDataIndikator] = useState(false);
   const [deleteIndikator, setDeleteIndidikator] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [EditIndikator, setEditIndikator] = useState(false);
-
-  // const confirm = ()=>{
-  //   setDeleteIndidikator(false)
-  //   refresh()
-  // }
-
   return (
     <div>
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <button
-            className="rounded-lg bg-teal-700 text-white px-4 py-2 shadow-xl shadow-emerald-200"
-            onClick={() => setTambahDataIndikator(true)}
-          >
-            Tambah data
-          </button>
-        </div>
-
-        <span className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-500">
-          <ListChecks size={14} />
-          {data.length} indikator
-        </span>
-      </div>
-
       {/* Table Card */}
       <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm pb-5">
         {/* Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <p className="text-xs text-slate-500">Menampilkan indikator</p>
+          <span className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-500">
+            <ListChecks size={14} />
+            {data.length} indikator
+          </span>
 
           <div className="relative">
             <select
@@ -101,7 +81,7 @@ const IndikatorCard = ({ data, refresh }) => {
                     <td className="px-5 py-3.5 text-sm font-light leading-relaxed text-slate-500">
                       {item.deskripsi}
                     </td>
-                    <td className="px-5 py-3.5 text-sm font-light leading-relaxed text-slate-500 flex justify-center items-center gap-4 absolute bg-white right-0 bottom-1/2 transform translate-y-1/2">
+                    <td className="px-5 py-3.5 text-sm font-light leading-relaxed text-slate-500 hidden group-hover:flex justify-center items-center gap-4 absolute right-0 bottom-1/2 transform translate-y-1/2 ">
                       <button
                         onClick={() => {
                           setSelectedId(item.id);
@@ -124,23 +104,23 @@ const IndikatorCard = ({ data, refresh }) => {
               })}
             </tbody>
           </table>
-          {tambahDataIndikator && (
+          {/* {tambahDataIndikator && (
             <FormTambahIndikator
               onClose={() => {
                 setTambahDataIndikator(false);
                 refresh();
               }}
             />
-          )}
+          )} */}
 
           {/* edit indikator */}
           {EditIndikator && (
             <EditIndikatorModal
               id={selectedId}
               cancel={() => setEditIndikator(false)}
-              onSuccess={()=>{
-                setEditIndikator(false)
-                refresh()
+              onSuccess={() => {
+                setEditIndikator(false);
+                refresh();
               }}
             />
           )}

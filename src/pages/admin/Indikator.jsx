@@ -2,16 +2,22 @@ import IndikatorCard from "@/components/admin/IndikatorCard";
 import { apiFetch } from "@/lib/api";
 import { useEffect, useState } from "react";
 import useGsapAnimation from "@/hooks/useGsapAnimation";
+import EmptyState from "@/components/admin/EmptyState";
+import FormTambahIndikator from "@/components/admin/FormTambahIndikator";
 
 export default function Indikator() {
   const containerRef = useGsapAnimation();
   const [gejala, setGejala] = useState([]);
 
+  const [tambahDataIndikator, setTambahDataIndikator] = useState(false);
   const getDataSpektrum = async () => {
     try {
       const response = await apiFetch("/gejala");
       const result = await response.json();
       // console.log(result);
+      if (!response.ok) {
+        throw new Error(result.error || "gagal memuat data");
+      }
       setGejala(result);
     } catch (error) {
       console.log(error);
@@ -33,9 +39,27 @@ export default function Indikator() {
           Setiapindikator memiliki nilai CF pakar yang menjadi dasar perhitungan
           Certainty Factor
         </p>
+        <button
+          className="px-4 py-2 rounded-md text-white bg-teal-700 hover:bg-teal-800 transition-colors duration-200 ease-in"
+          onClick={() => setTambahDataIndikator(true)}
+        >
+          Tambah Data
+        </button>
+
         {/* data indikator gejala */}
-        <IndikatorCard data={gejala} refresh={() => getDataSpektrum()} />
+        {gejala.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <IndikatorCard data={gejala} refresh={() => getDataSpektrum()} />
+        )}
       </div>
+      {tambahDataIndikator && (
+        <FormTambahIndikator
+          onClose={() => {
+            (setTambahDataIndikator(false), getDataSpektrum());
+          }}
+        />
+      )}
     </div>
   );
 }

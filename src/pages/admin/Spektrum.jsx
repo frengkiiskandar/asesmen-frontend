@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
 import FormAddSpektrum from "@/components/admin/FormAddSpektrum";
 import toast from "react-hot-toast";
+import EmptyState from "@/components/admin/EmptyState";
 
 export default function Spektrum() {
   const [dataSpektrum, setDataSpektrum] = useState([]);
@@ -16,7 +17,10 @@ export default function Spektrum() {
       const response = await apiFetch("/spektrum");
       const result = await response.json();
 
-      console.log(result);
+      // console.log(result);
+      if (!response.ok) {
+        throw new Error(response.error || "gagal memuat data");
+      }
       setDataSpektrum(result);
     } catch (error) {
       console.log(error);
@@ -64,7 +68,15 @@ export default function Spektrum() {
           Tambah
           <Plus color="#ffffff" strokeWidth={1.25} />
         </button>
-        <SpektrumCard data={dataSpektrum} onDelete={deleteSpektrum} onRefresh={getDataSpektrum}/>
+        {dataSpektrum.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <SpektrumCard
+            data={dataSpektrum}
+            onDelete={deleteSpektrum}
+            onRefresh={getDataSpektrum}
+          />
+        )}
       </div>
 
       {addSpektrum && (

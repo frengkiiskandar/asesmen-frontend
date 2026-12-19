@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   Check,
   LoaderCircle,
-  RotateCcw,
+  // RotateCcw,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import HasilAsesmen from "@/components/public/sections/HasilAsesmen";
@@ -19,10 +19,11 @@ const API_URL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const skalaJawaban = [
   { label: "Tidak pernah", value: 0 },
-  { label: "Jarang", value: 0.25 },
-  { label: "Kadang-kadang", value: 0.5 },
-  { label: "Sering", value: 0.75 },
-  { label: "Sangat sering", value: 1 },
+  { label: "Jarang", value: 0.2 },
+  { label: "Kadang-kadang", value: 0.4 },
+  { label: "Sering", value: 0.6 },
+  { label: "Sangat sering", value: 0.8 },
+  { label: "Selalu", value: 1 },
 ];
 
 const Asesmen = () => {

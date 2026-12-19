@@ -8,18 +8,21 @@ const ProtectedRoute = ({ children }) => {
 
   useEffect(() => {
     const checkAuth = async () => {
-  try {
-    const response = await apiFetch("/me");
+      try {
+        const response = await apiFetch("/me");
 
-    if (!response.ok) {
-      throw new Error("Unauthorized");
-    }
+        if (!response.ok) {
+          throw new Error("Unauthorized");
+        }
+        const result = await response.json();
+        // console.log(result.user.name);
+        sessionStorage.setItem('userLogin', result.user.name)
 
-    setIsAuthenticated(true);
-  } catch (error) {
-    setIsAuthenticated(false);
-  }
-};
+        setIsAuthenticated(true);
+      } catch (error) {
+        setIsAuthenticated(false);
+      }
+    };
 
     checkAuth();
   }, []);

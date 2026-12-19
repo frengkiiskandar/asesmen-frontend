@@ -1,3 +1,4 @@
+import EmptyState from "@/components/admin/EmptyState";
 import HasilAsesmenTable from "@/components/tables/HasilAsesmenTable";
 import useGsapAnimation from "@/hooks/useGsapAnimation";
 import { apiFetch } from "@/lib/api";
@@ -14,6 +15,7 @@ const HasilAsesmen = () => {
         `/hasilasesmen?${new URLSearchParams({ search })}`,
       );
       const result = await response.json();
+      console.log(result);
       setdta(result);
     } catch (error) {
       console.log(error);
@@ -36,7 +38,15 @@ const HasilAsesmen = () => {
         </p>
 
         {/* tabel hasil asesmen */}
-        <HasilAsesmenTable data={data} search={search} setSearch={setSearch} />
+        {data.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <HasilAsesmenTable
+            data={data}
+            search={search}
+            setSearch={setSearch}
+          />
+        )}
       </div>
     </div>
   );
