@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   UsersRound,
   ScrollText,
+  UserRound,
 } from "lucide-react";
 
 const menu = [
@@ -24,6 +25,7 @@ const menu = [
       },
       { label: "Data Mahasiswa", to: "/admin/mahasiswa", icon: UsersRound },
       { label: "Hasil Asesmen", to: "/admin/hasilasesmen", icon: ScrollText },
+      { label: "Kelola Akun", to: "/admin/soon", icon: UserRound },
     ],
   },
 ];

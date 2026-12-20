@@ -16,6 +16,7 @@ import Mahasiswa from "@/pages/admin/Mahasiswa";
 import HasilAsesmen from "@/pages/admin/HasilAsesmen";
 import DetailHasilAsesmenById from "@/pages/admin/DetailAsesmenById";
 import ProtectedRoute from "./protectedRoute";
+import ComingSoon from "@/pages/admin/ComingSoon";
 
 const router = createBrowserRouter([
   {
@@ -40,6 +41,7 @@ const router = createBrowserRouter([
       { path: "hasilasesmen", element: <HasilAsesmen /> },
       { path: "detailhasilasesmen/:id", element: <DetailHasilAsesmenById /> },
       { path: "aturan-cf", element: <AturanCf /> },
+      { path: "soon", element: <ComingSoon /> },
     ],
   },
 ]);
