@@ -397,7 +397,7 @@ const AturanCfCard = ({
 
                       return (
                         <span
-                          className={`rounded-full capitalize px-3 py-1.5 text-xs font-semibold ${tampilan.warna}`}
+                          className={`rounded-full capitalize px-3 py-1.5 text-xs ${tampilan.text} font-semibold ${tampilan.bg}`}
                         >
                           {item.spektrum?.namaSpektrum}
                         </span>

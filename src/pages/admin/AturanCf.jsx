@@ -22,6 +22,7 @@ export default function AturanCf() {
         apiFetch("/spektrum"),
         apiFetch("/gejala"),
       ]);
+      
 
       if (!resAturan.ok || !resSpektrum.ok || !resGejala.ok) {
         throw new Error("Gagal mengambil data");
@@ -36,6 +37,9 @@ export default function AturanCf() {
       setAturan(dataAturan);
       setSpektrum(dataSpektrum);
       setGejala(dataGejala);
+
+      console.log('data spektru nya', dataSpektrum);
+      
     } catch (error) {
       console.error(error);
       toast.error("Gagal mengambil data aturan CF");
